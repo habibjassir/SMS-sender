@@ -20,7 +20,7 @@ public class messagesSMS {
                 )
                 .create();
 
-        System.out.println(ACCOUNT_SID);
+        //Log messages ID's
         System.out.println(message.getSid());
     }
 }
