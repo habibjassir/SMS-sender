@@ -15,7 +15,7 @@ public class messagesSMS {
                 .creator(
                         new PhoneNumber(Credentials.getUserPhoneNumber()), //to number
                         new PhoneNumber(Credentials.getTwilioPhoneNumber()), //from number
-                        "This message was send from Habib's Java Application"
+                        "This message was sent from Habib's Java Application"
 
                 )
                 .create();
