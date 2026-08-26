@@ -8,14 +8,18 @@ public class messagesSMS {
     public static final String ACCOUNT_SID = System.getenv("ACCOUNT_SID");
     public static final String AUTH_TOKEN = System.getenv("AUTH_TOKEN");
 
+    //Main
     public static void main(String[] args) {
         Twilio.init(ACCOUNT_SID, AUTH_TOKEN);
 
+        String recipient = args[0];
+        String messageBody = args[1];
+
         Message message = Message
                 .creator(
-                        new PhoneNumber(Credentials.getUserPhoneNumber()), //to number
+                        new PhoneNumber(recipient), //to number
                         new PhoneNumber(Credentials.getTwilioPhoneNumber()), //from number
-                        "This message was sent from Habib's Java Application"
+                        messageBody
 
                 )
                 .create();
