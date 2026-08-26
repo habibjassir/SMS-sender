@@ -7,6 +7,7 @@ public class messagesSMS {
     //Account Sid and Token
     public static final String ACCOUNT_SID = System.getenv("ACCOUNT_SID");
     public static final String AUTH_TOKEN = System.getenv("AUTH_TOKEN");
+    public static final String TWILIO_PHONE_NUMBER = System.getenv("TWILIO_PHONE_NUMBER");
 
 
     //Main
@@ -26,7 +27,7 @@ public class messagesSMS {
         Message message = Message
                 .creator(
                         new PhoneNumber(recipient), //to number
-                        new PhoneNumber(System.getenv("TWILIO_PHONE_NUMBER")), //from number
+                        new PhoneNumber(TWILIO_PHONE_NUMBER), //from number
                         messageBody
 
                 )
