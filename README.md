@@ -1,10 +1,10 @@
 # Twilio SMS CLI
 
 ## Overview
-A command-line Java application that sends SMS messages through the Twilio API.
+A simple Java CLI application that sends SMS messages through the Twilio API.
 ## Requirements
 - Java 17+
-- Maven 3.9+
+- Maven
 - A Twilio account
 - A Twilio phone number capable of sending SMS
 ## Setup
