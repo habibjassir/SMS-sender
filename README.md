@@ -9,7 +9,7 @@ A command-line Java CLI app that sends SMS messages through the Twilio API.
 - A Twilio phone number capable of sending SMS
 ## Setup
 ```
-git clone https://github.com/habibjassir/SMS-sender
+git clone https://github.com/habibjassir/Twilio-SMS-CLI
 
 cd SMS_OTC
 
