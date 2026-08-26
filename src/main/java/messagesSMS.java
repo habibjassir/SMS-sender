@@ -8,24 +8,34 @@ public class messagesSMS {
     public static final String ACCOUNT_SID = System.getenv("ACCOUNT_SID");
     public static final String AUTH_TOKEN = System.getenv("AUTH_TOKEN");
 
+
     //Main
     public static void main(String[] args) {
+
+        if (args.length < 2) {
+            System.out.println("Usage: mvn exec:java -Dexec.args=\"<recipient> <message>\""
+            );
+            return;
+        }
+
         Twilio.init(ACCOUNT_SID, AUTH_TOKEN);
 
-        String recipient = args[0];
-        String messageBody = args[1];
+        String recipient = args[0]; //saved in java Main argument 1
+        String messageBody = args[1]; //saved in java Main argument 2
 
         Message message = Message
                 .creator(
                         new PhoneNumber(recipient), //to number
-                        new PhoneNumber(Credentials.getTwilioPhoneNumber()), //from number
+                        new PhoneNumber(System.getenv("TWILIO_PHONE_NUMBER")), //from number
                         messageBody
 
                 )
                 .create();
 
         //Log messages ID's
-        System.out.println(message.getSid());
+        System.out.println("SMS sent successfully.");
+        System.out.println("Message SID:" + message.getSid());
+
     }
 }
 
